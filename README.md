@@ -1,13 +1,13 @@
 # Wazuh Detection Lab: Web Attack Detection with Custom Decoders
 
-Home lab simulating a monitored web server: a Wazuh SIEM detects attacks from a
-Kali machine using a custom nginx log decoder and rules mapped to MITRE ATT&CK.
+Home lab simulating a monitored web server: Wazuh SIEM detects attacks from a
+Kali machine using custom log decoders and rules mapped to MITRE ATT&CK.
 
 ## Architecture
 ```mermaid
 flowchart LR
-  K[Kali attacker<br>192.168.56.30] -->|HTTP / SSH attacks| V[victim01<br>nginx + Wazuh agent]
-  V -->|events TCP 1514| M[Wazuh manager<br>decoders + rules]
+  K[Kali attacker<br>192.168.56.30] -->|HTTP / SSH attacks| A[wazuh-agent01<br>Wazuh agent]
+  A -->|events TCP 1514| M[Wazuh manager<br>decoders + rules]
   M --> I[Indexer] --> D[Dashboard]
 ```
 
@@ -23,7 +23,6 @@ flowchart LR
 ## Results
 - All 5 detections fired against real Kali tooling (evidence in docs/screenshots)
 - Time from attack to alert: ~X seconds
-- False positives found during tuning: ...
 
 ## How it works
 Short explanation of the log pipeline and the decoder design (link to docs/).
@@ -37,7 +36,6 @@ SIEM engineering, log parsing (regex decoders), detection engineering,
 MITRE ATT&CK mapping, Linux administration, virtual networking.
 
 ## Roadmap
-- [ ] Ansible provisioning (infrastructure as code)
 - [ ] Automated rule tests in GitHub Actions
 - [ ] Active response to block attacking IPs
 
