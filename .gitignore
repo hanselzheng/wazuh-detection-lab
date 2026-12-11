@@ -1,0 +1,6 @@
+*.tar
+*.key
+*.pem
+*passwords*
+client.keys
+.env
