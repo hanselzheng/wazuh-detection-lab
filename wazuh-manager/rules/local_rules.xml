@@ -41,7 +41,6 @@
     <mitre><id>T1595.003</id></mitre>
   </rule>
 
-
   <rule id="100210" level="12" frequency="6" timeframe="60">
   <if_matched_group>authentication_failed</if_matched_group>
   <same_source_ip />

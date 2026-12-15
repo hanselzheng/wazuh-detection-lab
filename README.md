@@ -6,7 +6,7 @@ Kali machine using custom log decoders and rules mapped to MITRE ATT&CK.
 ## Architecture
 ```mermaid
 flowchart LR
-  K[Kali attacker<br>192.168.56.30] -->|HTTP / SSH attacks| A[Wazuh Agent<br>victim]
+  K[Kali attacker<br>192.168.56.30] -->|HTTP / SSH attacks| A[Wazuh Agent<br>192.168.56.20]
   A -->|events TCP 1514| M[Wazuh Manager<br>decoders + rules]
   M --> I[Indexer] --> D[Dashboard]
 ```
