@@ -1,0 +1,52 @@
+<!-- Local rules -->
+
+<group name="lab,nginx,attack,">
+
+  <rule id="100200" level="0">
+    <decoded_as>custom_nginx</decoded_as>
+    <description>Custom nginx access event</description>
+  </rule>
+
+  <rule id="100201" level="10">
+    <if_sid>100200</if_sid>
+    <field name="user_agent" type="pcre2">(?i)sqlmap|nikto|gobuster|dirbuster|nmap scripting engine|hydra</field>
+    <description>Attack tool user-agent from $(srcip): $(user_agent)</description>
+    <mitre><id>T1595.002</id></mitre>
+  </rule>
+
+  <rule id="100202" level="10">
+    <if_sid>100200</if_sid>
+    <url type="pcre2">(?i)(\.\./|%2e%2e%2f|/etc/passwd)</url>
+    <description>Path traversal attempt from $(srcip): $(url)</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <rule id="100203" level="10">
+    <if_sid>100200</if_sid>
+    <url type="pcre2">(?i)(union.{0,10}select|1=1|%27|sleep\()</url>
+    <description>SQL injection attempt from $(srcip): $(url)</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <rule id="100204" level="2">
+    <if_sid>100200</if_sid>
+    <status>^404$</status>
+    <description>Web: 404 Not Found</description>
+  </rule>
+
+  <rule id="100205" level="12" frequency="10" timeframe="60">
+    <if_matched_sid>100204</if_matched_sid>
+    <same_source_ip />
+    <description>Web directory scan: 10+ 404s in 60s from $(srcip)</description>
+    <mitre><id>T1595.003</id></mitre>
+  </rule>
+
+
+  <rule id="100210" level="12" frequency="6" timeframe="60">
+  <if_matched_group>authentication_failed</if_matched_group>
+  <same_source_ip />
+  <description>SSH brute force: 6+ failed logins in 60s from $(srcip)</description>
+  <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+</group>

@@ -1,0 +1,6 @@
+<!-- Allows the agent to monitor the custom Nginx access logs from custom_log.conf -->
+
+<localfile>
+  <log_format>syslog</log_format>
+  <location>/var/log/nginx/lab_access.log</location>
+</localfile>
