@@ -6,8 +6,8 @@ Kali machine using custom log decoders and rules mapped to MITRE ATT&CK.
 ## Architecture
 ```mermaid
 flowchart LR
-  K[Kali attacker<br>192.168.56.30] -->|HTTP / SSH attacks| A[wazuh-agent01<br>Wazuh agent]
-  A -->|events TCP 1514| M[Wazuh manager<br>decoders + rules]
+  K[Kali attacker<br>192.168.56.30] -->|HTTP / SSH attacks| A[Wazuh Agent<br>victim]
+  A -->|events TCP 1514| M[Wazuh Manager<br>decoders + rules]
   M --> I[Indexer] --> D[Dashboard]
 ```
 
@@ -17,7 +17,7 @@ flowchart LR
 | 100201 | Attack tool user agents (sqlmap, nikto, gobuster) | T1595.002 |
 | 100202 | Path traversal | T1190 |
 | 100203 | SQL injection | T1190 |
-| 100205 | Directory scanning (15+ 404s / 30 s) | T1595.003 |
+| 100205 | Directory scanning (10+ 404s / 60 s) | T1595.003 |
 | 100210 | SSH brute force (6+ failures / 60 s) | T1110.001 |
 
 ## Results
