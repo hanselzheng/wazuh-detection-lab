@@ -22,21 +22,13 @@ flowchart LR
 
 ## Results
 - All 5 detections fired against real Kali tooling (evidence in docs/screenshots)
-- Time from attack to alert: ~X seconds
-
-## How it works
-Short explanation of the log pipeline and the decoder design (link to docs/).
-
-## Repository contents
-## Reproduce it
-Link to docs/build-guide.md.
+- Time from attack to alert: ~10 seconds
 
 ## Skills demonstrated
 SIEM engineering, log parsing (regex decoders), detection engineering,
 MITRE ATT&CK mapping, Linux administration, virtual networking.
 
 ## Roadmap
-- [ ] Automated rule tests in GitHub Actions
 - [ ] Active response to block attacking IPs
 
 ## Disclaimer
