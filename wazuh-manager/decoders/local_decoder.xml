@@ -18,10 +18,6 @@
   - extra_data - Any extra data
 -->
 
-<decoder name="local_decoder_example">
-    <program_name>local_decoder_example</program_name>
-</decoder>
-
 <decoder name="custom_nginx">
     <prematch>^custom_nginx src=</prematch>
 </decoder>
